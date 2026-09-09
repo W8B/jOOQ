@@ -7,6 +7,7 @@
 .data/
 # Ignore project level .idea folders
 */.idea
+.idea/runConfigurations
 /jOOQ-r2dbc/
 
 *.flattened-pom.xml
