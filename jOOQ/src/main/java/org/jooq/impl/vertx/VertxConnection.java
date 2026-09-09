@@ -90,6 +90,14 @@ final class VertxConnection implements Connection {
     }
 
     private Mono<Void> acquireAndBegin() {
+        // Nested transactions would silently overwrite the active tx's connection and
+        // transaction handle, leaking the leased connection and corrupting the outer
+        // commit. Nested Transactional calls must join the active transaction instead.
+        if (txConn.get() != null) {
+            return Mono.error(new IllegalStateException(
+                    "Nested transaction begin is not supported: a transaction is already active on this connection"));
+        }
+
         return Mono.fromCompletionStage(pool.getConnection().toCompletionStage())
                 .flatMap(conn -> {
                     txConn.set(conn);

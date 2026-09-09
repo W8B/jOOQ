@@ -10,7 +10,7 @@ java {
 }
 
 group = "org.jooq"
-version = "3.21.8.1-SNAPSHOT"
+version = "3.21.8.1"
 
 repositories {
     mavenLocal()
