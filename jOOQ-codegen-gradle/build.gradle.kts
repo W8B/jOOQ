@@ -20,6 +20,13 @@ repositories {
 publishing {
     repositories {
         maven {
+            // Vendored repo inside the Furrify checkout; target override via
+            // -PfurrifyRepo=file:///path (see ../publish-to-furrify.sh)
+            name = "furrify"
+            url = uri(findProperty("furrifyRepo") as String? ?: "../../kotlin-ktor/vendor/jooq-m2")
+        }
+
+        maven {
             val releasesRepoUrl = uri("https://repo.internal.snepdragon.net/releases")
             val snapshotsRepoUrl = uri("https://repo.internal.snepdragon.net/snapshots")
 
